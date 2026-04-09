@@ -22,11 +22,13 @@
   "dependencies": {
     "@libpdf/core": "^0.2.12",
     "@nestjs/common": "^11.0.1",
+    "@nestjs/config": "^4.0.3",
     "@nestjs/core": "^11.0.1",
     "@nestjs/platform-express": "^11.0.1",
     "@nestjs/platform-socket.io": "^11.1.17",
     "@nestjs/websockets": "^11.1.17",
     "@supabase/supabase-js": "^2.99.1",
+    "joi": "^18.1.2",
     "pdf-parse": "^2.4.5",
     "pdf-text": "^0.4.0",
     "pdf-ts": "^0.0.2",
