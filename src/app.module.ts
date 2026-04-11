@@ -14,6 +14,7 @@ import { ChatGateway } from './gateways/chat/chat.gateway';
 import { AiChatService } from './services/ai-chat/ai-chat.service';
 import { ConfigModule } from '@nestjs/config';
 import { config, validationSchema } from './app.config';
+import { RerankService } from './services/rerank/rerank.service';
 
 @Module({
   imports: [
@@ -38,6 +39,7 @@ import { config, validationSchema } from './app.config';
     SearchService,
     ChatGateway,
     AiChatService,
+    RerankService,
   ],
 })
 export class AppModule {}
