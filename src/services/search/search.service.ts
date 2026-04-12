@@ -2,6 +2,7 @@ import { Injectable, InternalServerErrorException } from '@nestjs/common';
 import { SupabaseService } from '../supabase/supabase.service';
 import { EmbeddingService } from '../embedding/embedding.service';
 import { SearchResult } from '../../types/common';
+import { ERROR_MESSAGES } from '../../constants/error-messages';
 
 @Injectable()
 export class SearchService {
@@ -44,7 +45,7 @@ export class SearchService {
 
     if (error) {
       throw new InternalServerErrorException(
-        `Hybrid search failed: ${error.message}`,
+        ERROR_MESSAGES.hybridSearchError(error.message),
       );
     }
 

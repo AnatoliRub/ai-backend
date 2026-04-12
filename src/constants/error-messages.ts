@@ -11,4 +11,5 @@ export const ERROR_MESSAGES = {
     `Invalid Ollama response: expected embeddings array, got ${data}`,
   embeddingsLengthMismatch: (embeddingsLength: number, chunksLength: number) =>
     `Embeddings length mismatch in batch: got ${embeddingsLength}, expected ${chunksLength}`,
+  hybridSearchError: (message: string) => `Hybrid search failed: ${message}`,
 } as const;
