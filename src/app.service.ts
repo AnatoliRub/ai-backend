@@ -1,5 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { StorageService } from './services/storage/storage.service';
+import path from 'node:path';
+import { existsSync } from 'node:fs';
 
 @Injectable()
 export class AppService {
@@ -7,6 +9,11 @@ export class AppService {
     void this.uploadFiles();
   }
   async uploadFiles(): Promise<void> {
-    await this.storageService.processDirectory('src/books');
+    const booksDir =
+      process.env.BOOKS_DIR ||
+      (existsSync(path.join(process.cwd(), 'src', 'books'))
+        ? path.join(process.cwd(), 'src', 'books')
+        : path.join(process.cwd(), 'dist', 'src', 'books'));
+    await this.storageService.processDirectory(booksDir);
   }
 }

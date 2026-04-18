@@ -3,6 +3,13 @@
   "collection": "@nestjs/schematics",
   "sourceRoot": "src",
   "compilerOptions": {
+    "assets": [
+      {
+        "include": "books/**/*",
+        "outDir": "dist/src"
+      }
+    ],
+    "watchAssets": true,
     "deleteOutDir": true
   }
 }
