@@ -12,4 +12,8 @@ export const ERROR_MESSAGES = {
   embeddingsLengthMismatch: (embeddingsLength: number, chunksLength: number) =>
     `Embeddings length mismatch in batch: got ${embeddingsLength}, expected ${chunksLength}`,
   hybridSearchError: (message: string) => `Hybrid search failed: ${message}`,
+  failedSaveEmbeddings: (message: string) =>
+    `Failed to save embeddings: ${message}`,
+  failedCheckEmbeddings: (message: string) =>
+    `Failed to check embeddings: ${message}`,
 } as const;
